@@ -3,209 +3,560 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>04_CONG_VIEC_QUAN_LY_AI — Mục lục HTML</title>
+  <title>Tìm kiếm & Nghe đọc - cong-viec-quan-ly-ai</title>
   <style>
     :root {
-      --bg: #f4f7f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: #e2e8f0;
+      --bg: #0d1117;
+      --card: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #238636;
+      --green-hover: #2ea043;
+      --highlight: #f2cc60;
+      --highlight-bg: rgba(242, 204, 96, 0.25);
+      --reading-bg: rgba(88, 166, 255, 0.22);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 24px 16px 48px;
+      line-height: 1.65;
     }
     .container {
-      max-width: 1040px;
+      max-width: 960px;
       margin: 0 auto;
+      padding: 20px 16px 80px;
     }
-    .header {
-      background: linear-gradient(135deg, #0f766e, #115e59);
-      color: #fff;
-      padding: 24px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.18);
-      margin-bottom: 18px;
-    }
-    .header h1 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .header p {
-      font-size: 0.92rem;
-      opacity: 0.92;
-    }
-    .toolbar {
+    header {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
       margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
     }
-    .search-box {
-      flex: 1 1 280px;
-    }
-    .search-box input {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-    .search-box input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
-    }
-    .badge {
-      background: var(--accent-soft);
+    header h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
       color: var(--accent);
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      white-space: nowrap;
     }
-    .warn {
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      padding: 10px 14px;
-      border-radius: 10px;
+    header p {
+      margin: 0;
+      color: var(--muted);
       font-size: 0.88rem;
+    }
+    .edge-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-edge {
+      background: #0078d4;
+      border-color: #0078d4;
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-edge:hover { background: #106ebe; color: #fff; }
+    .btn-primary {
+      background: var(--green);
+      border-color: rgba(240, 246, 252, 0.1);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: var(--green-hover); color: #fff; }
+
+    .guide-box {
+      display: none;
+      background: rgba(0, 120, 212, 0.12);
+      border: 1px solid #0078d4;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .guide-box.show { display: block; }
+
+    .search-box {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
       margin-bottom: 14px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 12px;
-    }
-    .item {
+    .input-row {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 11px 14px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .options {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .tts-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      text-decoration: none;
-      color: inherit;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
     }
-    .item:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      max-width: 240px;
     }
-    .item-title {
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: #0f172a;
-      margin-bottom: 4px;
-      word-break: break-word;
-    }
-    .item-file {
-      font-size: 0.8rem;
+    .status {
+      font-size: 0.86rem;
       color: var(--muted);
-      word-break: break-all;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
-    .item-meta {
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+    .file-badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .file-badge:hover, .file-badge.active {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .result-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .result-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: var(--accent);
-      font-weight: 600;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
     }
-    .empty {
-      text-align: center;
-      padding: 36px 16px;
+    .result-title {
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .result-title:hover { text-decoration: underline; }
+    .match-count {
+      font-size: 0.8rem;
       color: var(--muted);
-      background: var(--card);
-      border-radius: 12px;
-      border: 1px dashed #cbd5e1;
+    }
+    .snippet {
+      font-size: 0.96rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border-bottom: 1px dashed #262c34;
+      white-space: pre-wrap;
+      word-break: break-word;
+      cursor: pointer;
+    }
+    .snippet.reading {
+      background: var(--reading-bg);
+      border-left: 3px solid var(--accent);
+    }
+    .snippet:last-child { border-bottom: none; }
+    .line-num {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-right: 8px;
+      user-select: none;
+    }
+    mark {
+      background: var(--highlight-bg);
+      color: var(--highlight);
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1>04_CONG_VIEC_QUAN_LY_AI</h1>
-      <p>Kho lưu trữ: namnguyen7133-png/cong-viec-quan-ly-ai • Tổng số tệp HTML: 230</p>
-    </div>
-    
-    <div class="toolbar">
-      <div class="search-box">
-        <input id="searchInput" type="search" placeholder="Gõ từ khóa để lọc nhanh tệp HTML..." autocomplete="off" />
+    <header>
+      <div>
+        <h1>Tra cứu & Nghe đọc: cong-viec-quan-ly-ai</h1>
+        <p>Kho của <strong>namnguyen7133-png</strong> — Tìm ký tự/từ khóa nhanh và đọc bằng Edge.</p>
       </div>
-      <div id="countBadge" class="badge">Hiển thị 230 / 230 tệp</div>
+      <div class="edge-actions">
+        <button class="btn btn-edge" id="openEdgePcBtn" type="button">💻 Mở Edge (Máy tính)</button>
+        <button class="btn btn-edge" id="openEdgeMobileBtn" type="button">📱 Voice Aloud Edge (Điện thoại)</button>
+      </div>
+    </header>
+
+    <div class="guide-box" id="guideBox">
+      <strong>Hướng dẫn bật Đọc to (Voice Aloud) trên Edge:</strong><br/>
+      • <strong>Máy tính:</strong> Nhấn <code>Ctrl + Shift + U</code> hoặc bấm biểu tượng chữ <b>A</b> có sóng âm ở thanh địa chỉ.<br/>
+      • <strong>Điện thoại:</strong> Link đã được sao chép & thử mở bằng Microsoft Edge; bấm <b>Menu (☰ / ...)</b> ở thanh dưới → chọn <b>Đọc to (Read aloud)</b>.
     </div>
-    <div id="listGrid" class="grid"></div>
-    <div id="emptyState" class="empty" style="display:none;">Không tìm thấy tệp HTML phù hợp với từ khóa.</div>
+
+    <div class="tts-bar">
+      <button class="btn btn-primary" id="playBtn" type="button">▶ Đọc nội dung</button>
+      <button class="btn" id="pauseBtn" type="button">⏸ Tạm dừng</button>
+      <button class="btn" id="stopBtn" type="button">⏹ Dừng</button>
+      <select id="voiceSelect"></select>
+      <select id="rateSelect">
+        <option value="0.85">0.85x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="1.15">1.15x</option>
+        <option value="1.3">1.3x</option>
+      </select>
+    </div>
+
+    <div class="search-box">
+      <div class="input-row">
+        <input type="text" id="searchInput" placeholder="Nhập từ khóa hoặc ký tự cần tìm..." autocomplete="off" />
+        <button class="btn" id="clearBtn" type="button">Xóa</button>
+      </div>
+      <div class="options">
+        <label><input type="checkbox" id="ignoreAccents" checked /> Tìm không phân biệt dấu tiếng Việt</label>
+        <label><input type="checkbox" id="caseSensitive" /> Phân biệt chữ HOA / thường</label>
+      </div>
+    </div>
+
+    <div class="status" id="status">Đang tải danh sách tệp từ GitHub...</div>
+    <div class="file-list" id="fileList"></div>
+    <div id="results"></div>
   </div>
 
   <script>
-    const ITEMS = [{"name": "AP_DUNG_BAI_TOAN_DEM_NGUOI_LAM_NHA.html", "title": "AP DUNG BAI TOAN DEM NGUOI LAM NHA", "rel_path": "AP_DUNG_BAI_TOAN_DEM_NGUOI_LAM_NHA.html", "size_text": "35.2 KB"}, {"name": "BANG_DU_SINH_TRAI_GAI.html", "title": "BANG DU SINH TRAI GAI", "rel_path": "BANG_DU_SINH_TRAI_GAI.html", "size_text": "39.0 KB"}, {"name": "CACH_BINH_PHUONG_SO_#_CHU_SO.html", "title": "CACH BINH PHUONG SO # CHU SO", "rel_path": "CACH_BINH_PHUONG_SO_#_CHU_SO.html", "size_text": "4.2 KB"}, {"name": "CACH_TINH_CHO_BAN_SHOPPE_KHONG_LO.html", "title": "CACH TINH CHO BAN SHOPPE KHONG LO", "rel_path": "CACH_TINH_CHO_BAN_SHOPPE_KHONG_LO.html", "size_text": "5.1 KB"}, {"name": "CACH_TINH_GIA_BAN_BANH.html", "title": "CACH TINH GIA BAN BANH", "rel_path": "CACH_TINH_GIA_BAN_BANH.html", "size_text": "3.9 KB"}, {"name": "CACH_TINH_GIA_BAN_TAP_HOA.html", "title": "CACH TINH GIA BAN TAP HOA", "rel_path": "CACH_TINH_GIA_BAN_TAP_HOA.html", "size_text": "3.9 KB"}, {"name": "CACH_TINH_HOA_VON_NHIEU_MAT_HANG.html", "title": "CACH TINH HOA VON NHIEU MAT HANG", "rel_path": "CACH_TINH_HOA_VON_NHIEU_MAT_HANG.html", "size_text": "4.8 KB"}, {"name": "CACH_TINH_NGOAI_CHO.html", "title": "CACH TINH NGOAI CHO", "rel_path": "CACH_TINH_NGOAI_CHO.html", "size_text": "5.4 KB"}, {"name": "CACH_TINH_NHAM_NHANH.html", "title": "CACH TINH NHAM NHANH", "rel_path": "CACH_TINH_NHAM_NHANH.html", "size_text": "5.5 KB"}, {"name": "CAC_AI_MANH_ME_CHO_CONG_VIEC.html", "title": "CAC AI MANH ME CHO CONG VIEC", "rel_path": "CAC_AI_MANH_ME_CHO_CONG_VIEC.html", "size_text": "43.4 KB"}, {"name": "CAUHOITRUOCKHIXAYNHA.html", "title": "CAUHOITRUOCKHIXAYNHA", "rel_path": "CAUHOITRUOCKHIXAYNHA.html", "size_text": "16.2 KB"}, {"name": "CAUHOITRUOCKHIXAYNHAGEMINI.html", "title": "CAUHOITRUOCKHIXAYNHAGEMINI", "rel_path": "CAUHOITRUOCKHIXAYNHAGEMINI.html", "size_text": "9.6 KB"}, {"name": "CAUHOITRUOCKHIXAYNHAGEMINI_2.html", "title": "CAUHOITRUOCKHIXAYNHAGEMINI 2", "rel_path": "CAUHOITRUOCKHIXAYNHAGEMINI_2.html", "size_text": "10.3 KB"}, {"name": "CAUHOITRUOCKHIXAYNHAGROK.html", "title": "CAUHOITRUOCKHIXAYNHAGROK", "rel_path": "CAUHOITRUOCKHIXAYNHAGROK.html", "size_text": "8.2 KB"}, {"name": "CAUHOITRUOCKHIXAYNHAGROK_2.html", "title": "CAUHOITRUOCKHIXAYNHAGROK 2", "rel_path": "CAUHOITRUOCKHIXAYNHAGROK_2.html", "size_text": "8.8 KB"}, {"name": "COTUONG.html", "title": "COTUONG", "rel_path": "COTUONG.html", "size_text": "4.4 KB"}, {"name": "CO_HUM.html", "title": "CO HUM", "rel_path": "CO_HUM.html", "size_text": "20.2 KB"}, {"name": "CO_QUAN_SU.html", "title": "CO QUAN SU", "rel_path": "CO_QUAN_SU.html", "size_text": "51.2 KB"}, {"name": "CO_TU_LENH.html", "title": "CO TU LENH", "rel_path": "CO_TU_LENH.html", "size_text": "4.4 KB"}, {"name": "DO_THI_CUOC_DOI_THANG.html", "title": "DO THI CUOC DOI THANG", "rel_path": "DO_THI_CUOC_DOI_THANG.html", "size_text": "2.1 KB"}, {"name": "GAME_TREX.html", "title": "GAME TREX", "rel_path": "GAME_TREX.html", "size_text": "25.8 KB"}, {"name": "GIO_LAM_VIEC_GEMINI_AI.html", "title": "GIO LAM VIEC GEMINI AI", "rel_path": "GIO_LAM_VIEC_GEMINI_AI.html", "size_text": "6.0 KB"}, {"name": "GIO_VANG_DANG_BÀI_CHAT.html", "title": "GIO VANG DANG BÀI CHAT", "rel_path": "GIO_VANG_DANG_BÀI_CHAT.html", "size_text": "4.0 KB"}, {"name": "GIO_VANG_DANG_BÀI_DEEPSEEK.html", "title": "GIO VANG DANG BÀI DEEPSEEK", "rel_path": "GIO_VANG_DANG_BÀI_DEEPSEEK.html", "size_text": "2.4 KB"}, {"name": "GIO_VANG_DANG_BÀI_GEMINI.html", "title": "GIO VANG DANG BÀI GEMINI", "rel_path": "GIO_VANG_DANG_BÀI_GEMINI.html", "size_text": "3.7 KB"}, {"name": "GIO_VANG_DANG_BÀI_GROK.html", "title": "GIO VANG DANG BÀI GROK", "rel_path": "GIO_VANG_DANG_BÀI_GROK.html", "size_text": "9.2 KB"}, {"name": "GOI_Y_MAU_YUONG_PHAN.html", "title": "GOI Y MAU YUONG PHAN", "rel_path": "GOI_Y_MAU_YUONG_PHAN.html", "size_text": "5.4 KB"}, {"name": "Gemini_Control.html", "title": "Gemini Control", "rel_path": "Gemini_Control.html", "size_text": "3.5 KB"}, {"name": "HAN_TRINH_AI_deepseek.html", "title": "HAN TRINH AI deepseek", "rel_path": "HAN_TRINH_AI_deepseek.html", "size_text": "13.9 KB"}, {"name": "HUONG_DAN_CHAT_GPT_GAME.html", "title": "HUONG DAN CHAT GPT GAME", "rel_path": "HUONG_DAN_CHAT_GPT_GAME.html", "size_text": "4.0 KB"}, {"name": "HUONG_DAN_DEEPSEEK.html", "title": "HUONG DAN DEEPSEEK", "rel_path": "HUONG_DAN_DEEPSEEK.html", "size_text": "16.6 KB"}, {"name": "HUONG_DAN_GEMINI.html", "title": "HUONG DAN GEMINI", "rel_path": "HUONG_DAN_GEMINI.html", "size_text": "13.1 KB"}, {"name": "HUONG_DAN_GROK.html", "title": "HUONG DAN GROK", "rel_path": "HUONG_DAN_GROK.html", "size_text": "9.5 KB"}, {"name": "LAM_KENH_PHIM_Chatgpt.html", "title": "LAM KENH PHIM Chatgpt", "rel_path": "LAM_KENH_PHIM_Chatgpt.html", "size_text": "3.3 KB"}, {"name": "Lưu_link_Github.html", "title": "Lưu link Github", "rel_path": "Lưu_link_Github.html", "size_text": "5.7 KB"}, {"name": "NHIP_SH_10.html", "title": "NHIP SH 10", "rel_path": "NHIP_SH_10.html", "size_text": "6.6 KB"}, {"name": "QUAN_LY_CONG_VIEC.html", "title": "QUAN LY CONG VIEC", "rel_path": "QUAN_LY_CONG_VIEC.html", "size_text": "2.3 KB"}, {"name": "Quan-ly-Kim-tu-do.html", "title": "Quan ly Kim tu do", "rel_path": "Quan-ly-Kim-tu-do.html", "size_text": "16.8 KB"}, {"name": "Quan-ly-link.html", "title": "Quan ly link", "rel_path": "Quan-ly-link.html", "size_text": "4.0 KB"}, {"name": "Shopee_lay_san_pham.html", "title": "Shopee lay san pham", "rel_path": "Shopee_lay_san_pham.html", "size_text": "3.1 KB"}, {"name": "SÁCH_GIÁO_KHOA_Cach_lam_tiep_thi.html", "title": "SÁCH GIÁO KHOA Cach lam tiep thi", "rel_path": "SÁCH_GIÁO_KHOA_Cach_lam_tiep_thi.html", "size_text": "17.8 KB"}, {"name": "TCDN_CO_TUONG.html", "title": "TCDN CO TUONG", "rel_path": "TCDN_CO_TUONG.html", "size_text": "16.5 KB"}, {"name": "TCDN_QUANG_TRUNG_34_RA_QUYET_DINH_DOI_THAT.html", "title": "TCDN QUANG TRUNG 34 RA QUYET DINH DOI THAT", "rel_path": "TCDN_QUANG_TRUNG_34_RA_QUYET_DINH_DOI_THAT.html", "size_text": "48.7 KB"}, {"name": "TCDN_QUANG_TRUNG_56_PHAN_34.html", "title": "TCDN QUANG TRUNG 56 PHAN 34", "rel_path": "TCDN_QUANG_TRUNG_56_PHAN_34.html", "size_text": "80.3 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P1.html", "title": "TCDN QUANG TRUNG c2 CHUA BTTT P1", "rel_path": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P1.html", "size_text": "6.8 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P2.html", "title": "TCDN QUANG TRUNG c2 CHUA BTTT P2", "rel_path": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P2.html", "size_text": "6.7 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P3.html", "title": "TCDN QUANG TRUNG c2 CHUA BTTT P3", "rel_path": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P3.html", "size_text": "6.5 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P4.html", "title": "TCDN QUANG TRUNG c2 CHUA BTTT P4", "rel_path": "TCDN_QUANG_TRUNG_c2_CHUA_BTTT_P4.html", "size_text": "6.4 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_DTDHP1.html", "title": "TCDN QUANG TRUNG c2 DTDHP1", "rel_path": "TCDN_QUANG_TRUNG_c2_DTDHP1.html", "size_text": "7.0 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_P1.html", "title": "TCDN QUANG TRUNG c2 P1", "rel_path": "TCDN_QUANG_TRUNG_c2_P1.html", "size_text": "7.3 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_P2.html", "title": "TCDN QUANG TRUNG c2 P2", "rel_path": "TCDN_QUANG_TRUNG_c2_P2.html", "size_text": "7.7 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_P3.html", "title": "TCDN QUANG TRUNG c2 P3", "rel_path": "TCDN_QUANG_TRUNG_c2_P3.html", "size_text": "7.5 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_P4.html", "title": "TCDN QUANG TRUNG c2 P4", "rel_path": "TCDN_QUANG_TRUNG_c2_P4.html", "size_text": "7.8 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P1.html", "title": "TCDN QUANG TRUNG c2 UD EXCEL P1", "rel_path": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P1.html", "size_text": "6.3 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P2.html", "title": "TCDN QUANG TRUNG c2 UD EXCEL P2", "rel_path": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P2.html", "size_text": "7.0 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P3.html", "title": "TCDN QUANG TRUNG c2 UD EXCEL P3", "rel_path": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P3.html", "size_text": "6.6 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P5.html", "title": "TCDN QUANG TRUNG c2 UD EXCEL P5", "rel_path": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P5.html", "size_text": "7.2 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P6.html", "title": "TCDN QUANG TRUNG c2 UD EXCEL P6", "rel_path": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P6.html", "size_text": "7.1 KB"}, {"name": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P7.html", "title": "TCDN QUANG TRUNG c2 UD EXCEL P7", "rel_path": "TCDN_QUANG_TRUNG_c2_UD_EXCEL_P7.html", "size_text": "6.8 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_DTDH_P6.html", "title": "TCDN QUANG TRUNG c3 DTDH P6", "rel_path": "TCDN_QUANG_TRUNG_c3_DTDH_P6.html", "size_text": "6.5 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_DTDH_P7.html", "title": "TCDN QUANG TRUNG c3 DTDH P7", "rel_path": "TCDN_QUANG_TRUNG_c3_DTDH_P7.html", "size_text": "6.7 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_DTDH_P8.html", "title": "TCDN QUANG TRUNG c3 DTDH P8", "rel_path": "TCDN_QUANG_TRUNG_c3_DTDH_P8.html", "size_text": "7.2 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p1.html", "title": "TCDN QUANG TRUNG c3 TONG ON CHUA BAI p1", "rel_path": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p1.html", "size_text": "5.5 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p2.html", "title": "TCDN QUANG TRUNG c3 TONG ON CHUA BAI p2", "rel_path": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p2.html", "size_text": "7.3 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p3.html", "title": "TCDN QUANG TRUNG c3 TONG ON CHUA BAI p3", "rel_path": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p3.html", "size_text": "7.5 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p4.html", "title": "TCDN QUANG TRUNG c3 TONG ON CHUA BAI p4", "rel_path": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p4.html", "size_text": "6.2 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p5.html", "title": "TCDN QUANG TRUNG c3 TONG ON CHUA BAI p5", "rel_path": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p5.html", "size_text": "6.1 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p6.html", "title": "TCDN QUANG TRUNG c3 TONG ON CHUA BAI p6", "rel_path": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p6.html", "size_text": "5.9 KB"}, {"name": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p7.html", "title": "TCDN QUANG TRUNG c3 TONG ON CHUA BAI p7", "rel_path": "TCDN_QUANG_TRUNG_c3_TONG_ON_CHUA_BAI_p7.html", "size_text": "6.1 KB"}, {"name": "TCDN_QUANG_TRUNG_c4_Quản_trị_tài_sản_ngắn_hạn_phần_1_(siêu_dễ_hiểu)_♥️_Quang_Trung_TV.html", "title": "TCDN QUANG TRUNG c4 Quản trị tài sản ngắn hạn phần 1 (siêu dễ hiểu) ♥️ Quang Trung TV", "rel_path": "TCDN_QUANG_TRUNG_c4_Quản_trị_tài_sản_ngắn_hạn_phần_1_(siêu_dễ_hiểu)_♥️_Quang_Trung_TV.html", "size_text": "34.4 KB"}, {"name": "TCDN_QUANG_TRUNG_c4_vi_du.html", "title": "TCDN QUANG TRUNG c4 vi du", "rel_path": "TCDN_QUANG_TRUNG_c4_vi_du.html", "size_text": "52.6 KB"}, {"name": "TCDN_QUANG_TRUNG_c4_vidu_co_lai_van_chet.html", "title": "TCDN QUANG TRUNG c4 vidu co lai van chet", "rel_path": "TCDN_QUANG_TRUNG_c4_vidu_co_lai_van_chet.html", "size_text": "23.6 KB"}, {"name": "TINHGIAXAYNHADEEP.html", "title": "TINHGIAXAYNHADEEP", "rel_path": "TINHGIAXAYNHADEEP.html", "size_text": "27.8 KB"}, {"name": "TINHGIAXAYNHAGEMINI.html", "title": "TINHGIAXAYNHAGEMINI", "rel_path": "TINHGIAXAYNHAGEMINI.html", "size_text": "8.1 KB"}, {"name": "TINHGIAXAYNHAGROK.html", "title": "TINHGIAXAYNHAGROK", "rel_path": "TINHGIAXAYNHAGROK.html", "size_text": "7.8 KB"}, {"name": "TINHGIAXAYNHAGROK_2.html", "title": "TINHGIAXAYNHAGROK 2", "rel_path": "TINHGIAXAYNHAGROK_2.html", "size_text": "8.1 KB"}, {"name": "TINHGIẪYNHA.CHATGPT.html", "title": "TINHGIẪYNHA.CHATGPT", "rel_path": "TINHGIẪYNHA.CHATGPT.html", "size_text": "5.3 KB"}, {"name": "TINH_BINH_PHUONG.html", "title": "TINH BINH PHUONG", "rel_path": "TINH_BINH_PHUONG.html", "size_text": "5.1 KB"}, {"name": "TINH_GIA_VON_HANG_BAN.html", "title": "TINH GIA VON HANG BAN", "rel_path": "TINH_GIA_VON_HANG_BAN.html", "size_text": "38.3 KB"}, {"name": "TINH_GIO_DUN_NUOC_GROK.html", "title": "TINH GIO DUN NUOC GROK", "rel_path": "TINH_GIO_DUN_NUOC_GROK.html", "size_text": "19.6 KB"}, {"name": "TINH_NGUOI_XAY_NHA.html", "title": "TINH NGUOI XAY NHA", "rel_path": "TINH_NGUOI_XAY_NHA.html", "size_text": "24.5 KB"}, {"name": "TINH_NHAM_PHAN_TRAM.html", "title": "TINH NHAM PHAN TRAM", "rel_path": "TINH_NHAM_PHAN_TRAM.html", "size_text": "3.7 KB"}, {"name": "TINH_NHIP_SINH_HOC.html", "title": "TINH NHIP SINH HOC", "rel_path": "TINH_NHIP_SINH_HOC.html", "size_text": "16.2 KB"}, {"name": "TINH_PHAN_TRAM.html", "title": "TINH PHAN TRAM", "rel_path": "TINH_PHAN_TRAM.html", "size_text": "18.4 KB"}, {"name": "TOANCAOCAPGEMINI.html", "title": "TOANCAOCAPGEMINI", "rel_path": "TOANCAOCAPGEMINI.html", "size_text": "9.7 KB"}, {"name": "TOANCAOCAPGROK.html", "title": "TOANCAOCAPGROK", "rel_path": "TOANCAOCAPGROK.html", "size_text": "13.7 KB"}, {"name": "TRA_MAU_THEO_DUONG_LIC.html", "title": "TRA MAU THEO DUONG LIC", "rel_path": "TRA_MAU_THEO_DUONG_LIC.html", "size_text": "568 B"}, {"name": "TUTIMTHUATTOANPHUHOP.html", "title": "TUTIMTHUATTOANPHUHOP", "rel_path": "TUTIMTHUATTOANPHUHOP.html", "size_text": "28.3 KB"}, {"name": "UNG_DUNG_QUAN_LY_DU_LICH.html", "title": "UNG DUNG QUAN LY DU LICH", "rel_path": "UNG_DUNG_QUAN_LY_DU_LICH.html", "size_text": "4.9 KB"}, {"name": "XEM_TUOI_GIO_THEO_MA_THANG.html", "title": "XEM TUOI GIO THEO MA THANG", "rel_path": "XEM_TUOI_GIO_THEO_MA_THANG.html", "size_text": "60.6 KB"}, {"name": "a-nhap-benh-theo-ngay-gio.html", "title": "a nhap benh theo ngay gio", "rel_path": "a-nhap-benh-theo-ngay-gio.html", "size_text": "5.4 KB"}, {"name": "affiliate_marketing.html", "title": "affiliate marketing", "rel_path": "affiliate_marketing.html", "size_text": "1.4 KB"}, {"name": "afliate-hub.html", "title": "afliate hub", "rel_path": "afliate-hub.html", "size_text": "3.6 KB"}, {"name": "ban-co.html", "title": "ban co", "rel_path": "ban-co.html", "size_text": "63.5 KB"}, {"name": "ban-do-tac-chien.html", "title": "ban do tac chien", "rel_path": "ban-do-tac-chien.html", "size_text": "10.0 KB"}, {"name": "bangsinhtraigai.html", "title": "bangsinhtraigai", "rel_path": "bangsinhtraigai.html", "size_text": "14.9 KB"}, {"name": "cach-lam-affliate.html", "title": "cach lam affliate", "rel_path": "cach-lam-affliate.html", "size_text": "5.0 KB"}, {"name": "cam-xuc-1.html", "title": "cam xuc 1", "rel_path": "cam-xuc-1.html", "size_text": "46.0 KB"}, {"name": "canh-bao-rui-ro.html", "title": "canh bao rui ro", "rel_path": "canh-bao-rui-ro.html", "size_text": "14.9 KB"}, {"name": "che-o-an-it-benh-tat.html", "title": "che o an it benh tat", "rel_path": "che-o-an-it-benh-tat.html", "size_text": "18.3 KB"}, {"name": "checklist.html", "title": "checklist", "rel_path": "checklist.html", "size_text": "2.4 KB"}, {"name": "chon-mat-hang-tiep-thi.html", "title": "chon mat hang tiep thi", "rel_path": "chon-mat-hang-tiep-thi.html", "size_text": "15.9 KB"}, {"name": "cong-cu-ban-hang.html", "title": "cong cu ban hang", "rel_path": "cong-cu-ban-hang.html", "size_text": "6.7 KB"}, {"name": "dang_bai.html", "title": "dang bai", "rel_path": "dang_bai.html", "size_text": "11.0 KB"}, {"name": "dangbai.html", "title": "dangbai", "rel_path": "dangbai.html", "size_text": "10.9 KB"}, {"name": "dung-ien-thoai-lam.html", "title": "dung ien thoai lam", "rel_path": "dung-ien-thoai-lam.html", "size_text": "21.3 KB"}, {"name": "ghep_chu_nang_cao.html", "title": "ghep chu nang cao", "rel_path": "ghep_chu_nang_cao.html", "size_text": "19.7 KB"}, {"name": "gio-i-xe-boi-bay-chieu.html", "title": "gio i xe boi bay chieu", "rel_path": "gio-i-xe-boi-bay-chieu.html", "size_text": "56.8 KB"}, {"name": "gio-i-xe-boi-bay-em.html", "title": "gio i xe boi bay em", "rel_path": "gio-i-xe-boi-bay-em.html", "size_text": "36.8 KB"}, {"name": "gio-i-xe-boi-bay-sang.html", "title": "gio i xe boi bay sang", "rel_path": "gio-i-xe-boi-bay-sang.html", "size_text": "68.1 KB"}, {"name": "gio-i-xe-boi-bay-trua.html", "title": "gio i xe boi bay trua", "rel_path": "gio-i-xe-boi-bay-trua.html", "size_text": "46.1 KB"}, {"name": "gio-xe-1-5-em.html", "title": "gio xe 1 5 em", "rel_path": "gio-xe-1-5-em.html", "size_text": "6.0 KB"}, {"name": "gioi-thieu-chat-gpt.html", "title": "gioi thieu chat gpt", "rel_path": "gioi-thieu-chat-gpt.html", "size_text": "11.0 KB"}, {"name": "gioi-thieu-ve-grok.html", "title": "gioi thieu ve grok", "rel_path": "gioi-thieu-ve-grok.html", "size_text": "14.8 KB"}, {"name": "goi_y_tra_loi.html", "title": "goi y tra loi", "rel_path": "goi_y_tra_loi.html", "size_text": "12.5 KB"}, {"name": "grok-nhac-nho.html", "title": "grok nhac nho", "rel_path": "grok-nhac-nho.html", "size_text": "5.9 KB"}, {"name": "hai-ben-cung-thang.html", "title": "hai ben cung thang", "rel_path": "hai-ben-cung-thang.html", "size_text": "5.5 KB"}, {"name": "hoa-hong-extra.html", "title": "hoa hong extra", "rel_path": "hoa-hong-extra.html", "size_text": "8.2 KB"}, {"name": "hoa-hong_shope.html", "title": "hoa hong shope", "rel_path": "hoa-hong_shope.html", "size_text": "9.0 KB"}, {"name": "huong-dan-chon-sp.html", "title": "huong dan chon sp", "rel_path": "huong-dan-chon-sp.html", "size_text": "13.2 KB"}, {"name": "huong-dan-lam-affliate-shoppe.html", "title": "huong dan lam affliate shoppe", "rel_path": "huong-dan-lam-affliate-shoppe.html", "size_text": "32.1 KB"}, {"name": "huong-dan-lam-tiep-thi.html", "title": "huong dan lam tiep thi", "rel_path": "huong-dan-lam-tiep-thi.html", "size_text": "9.3 KB"}, {"name": "kb2_tro-giang-gemini.html", "title": "kb2 tro giang gemini", "rel_path": "kb2_tro-giang-gemini.html", "size_text": "28.8 KB"}, {"name": "kb2chatgpt_tro-giang-kb2.html", "title": "kb2chatgpt tro giang kb2", "rel_path": "kb2chatgpt_tro-giang-kb2.html", "size_text": "39.9 KB"}, {"name": "kb4chatgpt_tro-giang-kb4.html", "title": "kb4chatgpt tro giang kb4", "rel_path": "kb4chatgpt_tro-giang-kb4.html", "size_text": "28.9 KB"}, {"name": "ke-hoach-thang.html", "title": "ke hoach thang", "rel_path": "ke-hoach-thang.html", "size_text": "34.2 KB"}, {"name": "ket-hop-ai-grok.html", "title": "ket hop ai grok", "rel_path": "ket-hop-ai-grok.html", "size_text": "3.4 KB"}, {"name": "kho-hang.html", "title": "kho hang", "rel_path": "kho-hang.html", "size_text": "6.8 KB"}, {"name": "kinh-doanh-4-ai.html", "title": "kinh doanh 4 ai", "rel_path": "kinh-doanh-4-ai.html", "size_text": "10.4 KB"}, {"name": "kinh-nghiem-buon-ban.html", "title": "kinh nghiem buon ban", "rel_path": "kinh-nghiem-buon-ban.html", "size_text": "23.7 KB"}, {"name": "lam-affliate-chuyen-nghiep.html", "title": "lam affliate chuyen nghiep", "rel_path": "lam-affliate-chuyen-nghiep.html", "size_text": "4.3 KB"}, {"name": "lam-affliate-gemini.html", "title": "lam affliate gemini", "rel_path": "lam-affliate-gemini.html", "size_text": "4.7 KB"}, {"name": "lam-affliate.html", "title": "lam affliate", "rel_path": "lam-affliate.html", "size_text": "21.1 KB"}, {"name": "lam-nguoi-grok.html", "title": "lam nguoi grok", "rel_path": "lam-nguoi-grok.html", "size_text": "7.1 KB"}, {"name": "lam-tiep-thi.html", "title": "lam tiep thi", "rel_path": "lam-tiep-thi.html", "size_text": "30.5 KB"}, {"name": "lam-viec-nhom.html", "title": "lam viec nhom", "rel_path": "lam-viec-nhom.html", "size_text": "23.8 KB"}, {"name": "lam_video_AU_MY_GEMINI.html", "title": "lam video AU MY GEMINI", "rel_path": "lam_video_AU_MY_GEMINI.html", "size_text": "4.5 KB"}, {"name": "lam_video_vientuong_GROK.html", "title": "lam video vientuong GROK", "rel_path": "lam_video_vientuong_GROK.html", "size_text": "6.5 KB"}, {"name": "lay-link-shoppe.html", "title": "lay link shoppe", "rel_path": "lay-link-shoppe.html", "size_text": "15.7 KB"}, {"name": "link_github_dang_facbook_zalo.html", "title": "link github dang facbook zalo", "rel_path": "link_github_dang_facbook_zalo.html", "size_text": "1.7 KB"}, {"name": "luu-ten-duong-dan.html", "title": "luu ten duong dan", "rel_path": "luu-ten-duong-dan.html", "size_text": "885 B"}, {"name": "mac-qa-nhiet-o.html", "title": "mac qa nhiet o", "rel_path": "mac-qa-nhiet-o.html", "size_text": "37.4 KB"}, {"name": "mau-phong-canh.html", "title": "mau phong canh", "rel_path": "mau-phong-canh.html", "size_text": "6.9 KB"}, {"name": "mau-quang-cao.html", "title": "mau quang cao", "rel_path": "mau-quang-cao.html", "size_text": "11.5 KB"}, {"name": "mau-sac-101-150.html", "title": "mau sac 101 150", "rel_path": "mau-sac-101-150.html", "size_text": "34.4 KB"}, {"name": "mau-sac-151-200.html", "title": "mau sac 151 200", "rel_path": "mau-sac-151-200.html", "size_text": "32.7 KB"}, {"name": "mau-sac-201-255.html", "title": "mau sac 201 255", "rel_path": "mau-sac-201-255.html", "size_text": "50.0 KB"}, {"name": "mau-sac-qa.html", "title": "mau sac qa", "rel_path": "mau-sac-qa.html", "size_text": "57.6 KB"}, {"name": "mau-sac-trang-phuc.html", "title": "mau sac trang phuc", "rel_path": "mau-sac-trang-phuc.html", "size_text": "52.3 KB"}, {"name": "minmangthuocngam_-_Affiliate.html", "title": "minmangthuocngam   Affiliate", "rel_path": "minmangthuocngam_-_Affiliate.html", "size_text": "16.2 KB"}, {"name": "network.html", "title": "network", "rel_path": "network.html", "size_text": "354 B"}, {"name": "nhap-benh-theo-gio.html", "title": "nhap benh theo gio", "rel_path": "nhap-benh-theo-gio.html", "size_text": "33.6 KB"}, {"name": "oc-so-tien.html", "title": "oc so tien", "rel_path": "oc-so-tien.html", "size_text": "23.1 KB"}, {"name": "options.html", "title": "options", "rel_path": "options.html", "size_text": "612 B"}, {"name": "phu_de_phim.html", "title": "phu de phim", "rel_path": "phu_de_phim.html", "size_text": "3.6 KB"}, {"name": "phân_loại_sản_phẩm_theo_ký_tự.html", "title": "phân loại sản phẩm theo ký tự", "rel_path": "phân_loại_sản_phẩm_theo_ký_tự.html", "size_text": "7.1 KB"}, {"name": "quan-ly-chi-tieu-gia-inh.html", "title": "quan ly chi tieu gia inh", "rel_path": "quan-ly-chi-tieu-gia-inh.html", "size_text": "16.3 KB"}, {"name": "qui-trinh-4ai.html", "title": "qui trinh 4ai", "rel_path": "qui-trinh-4ai.html", "size_text": "28.4 KB"}, {"name": "shop_tong.html", "title": "shop tong", "rel_path": "shop_tong.html", "size_text": "8.4 KB"}, {"name": "shope_affliate_Grok_TIM_GIA_HOA_HONG_CAO.html", "title": "shope affliate Grok TIM GIA HOA HONG CAO", "rel_path": "shope_affliate_Grok_TIM_GIA_HOA_HONG_CAO.html", "size_text": "68.7 KB"}, {"name": "shopee_affliate_gemini_TIM_GIA_HOA_HONG_CAO.html", "title": "shopee affliate gemini TIM GIA HOA HONG CAO", "rel_path": "shopee_affliate_gemini_TIM_GIA_HOA_HONG_CAO.html", "size_text": "38.6 KB"}, {"name": "shopee_afliate_chat_gpt_TIM_GIA_HOA_HONG_CAO.html", "title": "shopee afliate chat gpt TIM GIA HOA HONG CAO", "rel_path": "shopee_afliate_chat_gpt_TIM_GIA_HOA_HONG_CAO.html", "size_text": "3.5 KB"}, {"name": "shopee_chon_theo_SO_LUONG_SP.html", "title": "shopee chon theo SO LUONG SP", "rel_path": "shopee_chon_theo_SO_LUONG_SP.html", "size_text": "8.7 KB"}, {"name": "shoppe_Affiliate_Brand_Offer.html", "title": "shoppe Affiliate Brand Offer", "rel_path": "shoppe_Affiliate_Brand_Offer.html", "size_text": "37.4 KB"}, {"name": "shoppe_HOAHONGEXTRA.html", "title": "shoppe HOAHONGEXTRA", "rel_path": "shoppe_HOAHONGEXTRA.html", "size_text": "14.7 KB"}, {"name": "shoppe_affliate_deepseek_TIM_GIA_HOA_HONG_CAO.html", "title": "shoppe affliate deepseek TIM GIA HOA HONG CAO", "rel_path": "shoppe_affliate_deepseek_TIM_GIA_HOA_HONG_CAO.html", "size_text": "47.9 KB"}, {"name": "shoppe_cac_lam_affliate.html", "title": "shoppe cac lam affliate", "rel_path": "shoppe_cac_lam_affliate.html", "size_text": "3.2 KB"}, {"name": "shoppe_dang_facebook_gemini.html", "title": "shoppe dang facebook gemini", "rel_path": "shoppe_dang_facebook_gemini.html", "size_text": "8.6 KB"}, {"name": "shoppe_huong_dan_nguoi_moi_lam.html", "title": "shoppe huong dan nguoi moi lam", "rel_path": "shoppe_huong_dan_nguoi_moi_lam.html", "size_text": "5.1 KB"}, {"name": "shoppe_tim_san_pham_theo_chu.html", "title": "shoppe tim san pham theo chu", "rel_path": "shoppe_tim_san_pham_theo_chu.html", "size_text": "14.0 KB"}, {"name": "shoppe_tim_san_pham_theo_chu_chat.html", "title": "shoppe tim san pham theo chu chat", "rel_path": "shoppe_tim_san_pham_theo_chu_chat.html", "size_text": "9.6 KB"}, {"name": "theo-doi-ban-hang-nang-cao-2.html", "title": "theo doi ban hang nang cao 2", "rel_path": "theo-doi-ban-hang-nang-cao-2.html", "size_text": "3.2 KB"}, {"name": "theo-doi-ban-nang-cao.html", "title": "theo doi ban nang cao", "rel_path": "theo-doi-ban-nang-cao.html", "size_text": "3.1 KB"}, {"name": "thoi-gian-bieu-gio-dang.html", "title": "thoi gian bieu gio dang", "rel_path": "thoi-gian-bieu-gio-dang.html", "size_text": "4.3 KB"}, {"name": "thuong-luong.html", "title": "thuong luong", "rel_path": "thuong-luong.html", "size_text": "17.6 KB"}, {"name": "tiep_tuc_deepseek.html", "title": "tiep tuc deepseek", "rel_path": "tiep_tuc_deepseek.html", "size_text": "6.5 KB"}, {"name": "tim-cac-so-lien-quan.html", "title": "tim cac so lien quan", "rel_path": "tim-cac-so-lien-quan.html", "size_text": "18.1 KB"}, {"name": "tim-gio-theo-so-nhap-vao.html", "title": "tim gio theo so nhap vao", "rel_path": "tim-gio-theo-so-nhap-vao.html", "size_text": "24.0 KB"}, {"name": "tim-o-dung-deep.html", "title": "tim o dung deep", "rel_path": "tim-o-dung-deep.html", "size_text": "81.5 KB"}, {"name": "tim-phuong-tien-cong-so.html", "title": "tim phuong tien cong so", "rel_path": "tim-phuong-tien-cong-so.html", "size_text": "53.0 KB"}, {"name": "tim-so-oi.html", "title": "tim so oi", "rel_path": "tim-so-oi.html", "size_text": "20.7 KB"}, {"name": "tin_thoi_gian_gem.html", "title": "tin thoi gian gem", "rel_path": "tin_thoi_gian_gem.html", "size_text": "13.4 KB"}, {"name": "tinh-kinh-doanh.html", "title": "tinh kinh doanh", "rel_path": "tinh-kinh-doanh.html", "size_text": "25.6 KB"}, {"name": "tinh-ngay-ac-biet.html", "title": "tinh ngay ac biet", "rel_path": "tinh-ngay-ac-biet.html", "size_text": "19.9 KB"}, {"name": "tinh-ngay-gio-chan-le.html", "title": "tinh ngay gio chan le", "rel_path": "tinh-ngay-gio-chan-le.html", "size_text": "25.4 KB"}, {"name": "tinh-ngay-ram-1.html", "title": "tinh ngay ram 1", "rel_path": "tinh-ngay-ram-1.html", "size_text": "41.4 KB"}, {"name": "tinh-thu-theo-dl.html", "title": "tinh thu theo dl", "rel_path": "tinh-thu-theo-dl.html", "size_text": "8.8 KB"}, {"name": "tinh-trung-tang.html", "title": "tinh trung tang", "rel_path": "tinh-trung-tang.html", "size_text": "15.1 KB"}, {"name": "tinh_thoi_gian_GROK.html", "title": "tinh thoi gian GROK", "rel_path": "tinh_thoi_gian_GROK.html", "size_text": "8.9 KB"}, {"name": "tinh_thoi_gian_chat_gpt.html", "title": "tinh thoi gian chat gpt", "rel_path": "tinh_thoi_gian_chat_gpt.html", "size_text": "5.5 KB"}, {"name": "tinhgiaynha_chatgpt.html", "title": "tinhgiaynha chatgpt", "rel_path": "tinhgiaynha_chatgpt.html", "size_text": "5.1 KB"}, {"name": "tra-bang-25.html", "title": "tra bang 25", "rel_path": "tra-bang-25.html", "size_text": "35.4 KB"}, {"name": "tra-mau-quan-ao-ma.html", "title": "tra mau quan ao ma", "rel_path": "tra-mau-quan-ao-ma.html", "size_text": "35.3 KB"}, {"name": "tra-mau-theo-ma.html", "title": "tra mau theo ma", "rel_path": "tra-mau-theo-ma.html", "size_text": "27.3 KB"}, {"name": "tra_cuu_phim.html", "title": "tra cuu phim", "rel_path": "tra_cuu_phim.html", "size_text": "9.3 KB"}, {"name": "trac_nghiem_mua_sam_hoan_canhchatgpt.html", "title": "trac nghiem mua sam hoan canhchatgpt", "rel_path": "trac_nghiem_mua_sam_hoan_canhchatgpt.html", "size_text": "14.2 KB"}, {"name": "tu-dong-lam.html", "title": "tu dong lam", "rel_path": "tu-dong-lam.html", "size_text": "58.5 KB"}, {"name": "tu-duy-ky-su.html", "title": "tu duy ky su", "rel_path": "tu-duy-ky-su.html", "size_text": "17.9 KB"}, {"name": "tu-ong-ang-bai.html", "title": "tu ong ang bai", "rel_path": "tu-ong-ang-bai.html", "size_text": "25.1 KB"}, {"name": "tu-qa-brg.html", "title": "tu qa brg", "rel_path": "tu-qa-brg.html", "size_text": "15.6 KB"}, {"name": "tu-trang-phuc-tuan.html", "title": "tu trang phuc tuan", "rel_path": "tu-trang-phuc-tuan.html", "size_text": "51.8 KB"}, {"name": "tu-trang-phuc.html", "title": "tu trang phuc", "rel_path": "tu-trang-phuc.html", "size_text": "51.3 KB"}, {"name": "tuc_ngu_ca_dao.html", "title": "tuc ngu ca dao", "rel_path": "tuc_ngu_ca_dao.html", "size_text": "3.6 KB"}, {"name": "uong-i-kinh-doanh.html", "title": "uong i kinh doanh", "rel_path": "uong-i-kinh-doanh.html", "size_text": "40.0 KB"}, {"name": "viec_hang_ngay.html", "title": "viec hang ngay", "rel_path": "viec_hang_ngay.html", "size_text": "3.2 KB"}, {"name": "web.html", "title": "web", "rel_path": "web.html", "size_text": "7.6 KB"}, {"name": "xem-can-gio-thu.html", "title": "xem can gio thu", "rel_path": "xem-can-gio-thu.html", "size_text": "22.6 KB"}, {"name": "xem-do-thi-nam.html", "title": "xem do thi nam", "rel_path": "xem-do-thi-nam.html", "size_text": "73.4 KB"}, {"name": "xem-do-thi-thang.html", "title": "xem do thi thang", "rel_path": "xem-do-thi-thang.html", "size_text": "58.0 KB"}, {"name": "xem-do-thi-tuan.html", "title": "xem do thi tuan", "rel_path": "xem-do-thi-tuan.html", "size_text": "64.7 KB"}, {"name": "xem-gio-kd-hd.html", "title": "xem gio kd hd", "rel_path": "xem-gio-kd-hd.html", "size_text": "18.9 KB"}, {"name": "xem-kd-theo-90.html", "title": "xem kd theo 90", "rel_path": "xem-kd-theo-90.html", "size_text": "46.8 KB"}, {"name": "xem-kd-theo-gpt.html", "title": "xem kd theo gpt", "rel_path": "xem-kd-theo-gpt.html", "size_text": "52.9 KB"}, {"name": "xem-ngay-gio-sinh.html", "title": "xem ngay gio sinh", "rel_path": "xem-ngay-gio-sinh.html", "size_text": "25.9 KB"}, {"name": "xem-ngay-gio-viec.html", "title": "xem ngay gio viec", "rel_path": "xem-ngay-gio-viec.html", "size_text": "16.4 KB"}, {"name": "xem-ngay-gio-xau.html", "title": "xem ngay gio xau", "rel_path": "xem-ngay-gio-xau.html", "size_text": "34.4 KB"}, {"name": "xem-ngay-kinh-doanh-cc.html", "title": "xem ngay kinh doanh cc", "rel_path": "xem-ngay-kinh-doanh-cc.html", "size_text": "88.9 KB"}, {"name": "xem-ngay-kinh-doanh-hd.html", "title": "xem ngay kinh doanh hd", "rel_path": "xem-ngay-kinh-doanh-hd.html", "size_text": "18.8 KB"}, {"name": "xem-ngay-sinh-chan-le.html", "title": "xem ngay sinh chan le", "rel_path": "xem-ngay-sinh-chan-le.html", "size_text": "26.7 KB"}, {"name": "xem-nghe-theo-can.html", "title": "xem nghe theo can", "rel_path": "xem-nghe-theo-can.html", "size_text": "24.2 KB"}, {"name": "xem-nha-cua.html", "title": "xem nha cua", "rel_path": "xem-nha-cua.html", "size_text": "11.9 KB"}, {"name": "xem-noi-o-cua-ban.html", "title": "xem noi o cua ban", "rel_path": "xem-noi-o-cua-ban.html", "size_text": "18.5 KB"}, {"name": "xem-so-thanh-chu.html", "title": "xem so thanh chu", "rel_path": "xem-so-thanh-chu.html", "size_text": "23.5 KB"}, {"name": "xem-thang-kd-hd.html", "title": "xem thang kd hd", "rel_path": "xem-thang-kd-hd.html", "size_text": "19.1 KB"}, {"name": "xem-thang-kinh-doanh.html", "title": "xem thang kinh doanh", "rel_path": "xem-thang-kinh-doanh.html", "size_text": "75.0 KB"}, {"name": "xem-tuoi-kinh-doanh.html", "title": "xem tuoi kinh doanh", "rel_path": "xem-tuoi-kinh-doanh.html", "size_text": "75.9 KB"}, {"name": "xem-vi-tri-nha.html", "title": "xem vi tri nha", "rel_path": "xem-vi-tri-nha.html", "size_text": "33.5 KB"}, {"name": "xem_ngay_hoang_dao.html", "title": "xem ngay hoang dao", "rel_path": "xem_ngay_hoang_dao.html", "size_text": "22.4 KB"}, {"name": "Đưa_sang_sheet.html", "title": "Đưa sang sheet", "rel_path": "Đưa_sang_sheet.html", "size_text": "24.0 KB"}, {"name": "đường_dẫn_đưa_vào_facebook_zalo.html", "title": "đường dẫn đưa vào facebook zalo", "rel_path": "đường_dẫn_đưa_vào_facebook_zalo.html", "size_text": "2.1 KB"}];
-    const grid = document.getElementById("listGrid");
-    const input = document.getElementById("searchInput");
-    const badge = document.getElementById("countBadge");
-    const empty = document.getElementById("emptyState");
+    const OWNER = "namnguyen7133-png";
+    const REPO = "cong-viec-quan-ly-ai";
+    const BRANCH = "main";
+    const IGNORE_FILES = new Set(["index.html", "README.md", ".gitignore"]);
 
-    function render(filterText = "") {
-      const q = filterText.trim().toLowerCase();
-      const filtered = q
-        ? ITEMS.filter(x =>
-            x.title.toLowerCase().includes(q) ||
-            x.name.toLowerCase().includes(q) ||
-            x.rel_path.toLowerCase().includes(q)
-          )
-        : ITEMS;
+    const searchInput = document.getElementById("searchInput");
+    const ignoreAccentsEl = document.getElementById("ignoreAccents");
+    const caseSensitiveEl = document.getElementById("caseSensitive");
+    const statusEl = document.getElementById("status");
+    const fileListEl = document.getElementById("fileList");
+    const resultsEl = document.getElementById("results");
+    const clearBtn = document.getElementById("clearBtn");
+    const guideBox = document.getElementById("guideBox");
 
-      badge.textContent = `Hiển thị ${filtered.length} / ${ITEMS.length} tệp`;
-      if (!filtered.length) {
-        grid.innerHTML = "";
-        empty.style.display = "block";
-        return;
+    const openEdgePcBtn = document.getElementById("openEdgePcBtn");
+    const openEdgeMobileBtn = document.getElementById("openEdgeMobileBtn");
+    const playBtn = document.getElementById("playBtn");
+    const pauseBtn = document.getElementById("pauseBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateSelect = document.getElementById("rateSelect");
+
+    openEdgePcBtn.onclick = () => {
+      guideBox.classList.add("show");
+      window.location.href = "microsoft-edge:" + window.location.href;
+    };
+
+    openEdgeMobileBtn.onclick = async () => {
+      const url = window.location.href;
+      try { await navigator.clipboard.writeText(url); } catch (_) {}
+      guideBox.classList.add("show");
+      if (/Android/i.test(navigator.userAgent)) {
+        window.location.href = "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.microsoft.emmx;end";
+      } else {
+        window.location.href = "microsoft-edge:" + url;
       }
-      empty.style.display = "none";
-      grid.innerHTML = filtered.map(x => `
-        <a class="item" href="${encodeURI(x.rel_path)}">
-          <div>
-            <div class="item-title">${escapeHtml(x.title)}</div>
-            <div class="item-file">${escapeHtml(x.rel_path)}</div>
-          </div>
-          <div class="item-meta">
-            <span>${escapeHtml(x.size_text)}</span>
-            <span>Mở tệp →</span>
-          </div>
-        </a>
-      `).join("");
+    };
+
+    let docs = [];
+    let selectedFile = null;
+    let voices = [];
+    let isReading = false;
+    let currentLineIdx = 0;
+
+    function loadVoices() {
+      voices = speechSynthesis.getVoices();
+      voiceSelect.innerHTML = "";
+      const viVoices = voices.filter(v => v.lang.toLowerCase().includes("vi"));
+      const list = viVoices.length ? viVoices : voices;
+      list.forEach(v => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.name.includes("HoaiMy") || v.name.includes("NamMinh")) opt.selected = true;
+        voiceSelect.appendChild(opt);
+      });
+    }
+    loadVoices();
+    if (typeof speechSynthesis !== "undefined") speechSynthesis.onvoiceschanged = loadVoices;
+
+    function removeAccents(str) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    input.addEventListener("input", e => render(e.target.value));
-    render("");
+    function highlightText(line, query, ignoreAccents, caseSensitive) {
+      if (!query) return escapeHtml(line);
+      const normLine = ignoreAccents ? removeAccents(line) : line;
+      const normQuery = ignoreAccents ? removeAccents(query) : query;
+      const haystack = caseSensitive ? normLine : normLine.toLowerCase();
+      const needle = caseSensitive ? normQuery : normQuery.toLowerCase();
+      if (!needle) return escapeHtml(line);
+
+      let result = "", i = 0;
+      while (i < line.length) {
+        const idx = haystack.indexOf(needle, i);
+        if (idx === -1) {
+          result += escapeHtml(line.slice(i));
+          break;
+        }
+        result += escapeHtml(line.slice(i, idx));
+        result += `<mark>${escapeHtml(line.slice(idx, idx + needle.length))}</mark>`;
+        i = idx + needle.length;
+      }
+      return result;
+    }
+
+    async function loadRepoFiles() {
+      try {
+        const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error("Không thể tải cây thư mục từ GitHub API.");
+        const data = await res.json();
+
+        const files = (data.tree || []).filter(
+          item => item.type === "blob" && !IGNORE_FILES.has(item.path)
+        );
+
+        statusEl.textContent = `Đang tải ${files.length} tệp...`;
+
+        docs = await Promise.all(
+          files.map(async f => {
+            const encoded = encodeURIComponent(f.path).replace(/%2F/g, "/");
+            const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${encoded}`;
+            const htmlUrl = `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/${encoded}`;
+            const textRes = await fetch(rawUrl);
+            const text = textRes.ok ? await textRes.text() : "";
+            return { name: f.path, htmlUrl, lines: text.split(/\r?\n/) };
+          })
+        );
+
+        if (docs.length > 0) selectedFile = docs[0].name;
+        statusEl.textContent = `Đã tải xong ${docs.length} tệp. Nhập ký tự/từ khóa để tìm kiếm.`;
+        renderFileBadges();
+        renderResults();
+      } catch (err) {
+        statusEl.textContent = "Lỗi: " + err.message;
+      }
+    }
+
+    function renderFileBadges() {
+      fileListEl.innerHTML = "";
+      const allBtn = document.createElement("span");
+      allBtn.className = "file-badge" + (selectedFile === null ? " active" : "");
+      allBtn.textContent = `Tất cả (${docs.length})`;
+      allBtn.onclick = () => { selectedFile = null; renderFileBadges(); renderResults(); };
+      fileListEl.appendChild(allBtn);
+
+      docs.forEach(doc => {
+        const badge = document.createElement("span");
+        badge.className = "file-badge" + (selectedFile === doc.name ? " active" : "");
+        badge.textContent = doc.name;
+        badge.onclick = () => {
+          stopReading();
+          selectedFile = selectedFile === doc.name ? null : doc.name;
+          renderFileBadges();
+          renderResults();
+        };
+        fileListEl.appendChild(badge);
+      });
+    }
+
+    function renderResults() {
+      const rawQuery = searchInput.value.trim();
+      const ignoreAccents = ignoreAccentsEl.checked;
+      const caseSensitive = caseSensitiveEl.checked;
+      const targetDocs = selectedFile ? docs.filter(d => d.name === selectedFile) : docs;
+
+      if (!rawQuery) {
+        if (selectedFile && targetDocs.length) {
+          const doc = targetDocs[0];
+          resultsEl.innerHTML = `
+            <div class="result-card">
+              <div class="result-header">
+                <a class="result-title" href="${doc.htmlUrl}" target="_blank">${escapeHtml(doc.name)}</a>
+                <span class="match-count">${doc.lines.length} dòng</span>
+              </div>
+              ${doc.lines.map((line, idx) =>
+                `<div class="snippet"><span class="line-num">${idx + 1}</span>${escapeHtml(line)}</div>`
+              ).join("")}
+            </div>`;
+          bindReadClicks();
+        } else {
+          resultsEl.innerHTML = "";
+        }
+        return;
+      }
+
+      let normQuery = ignoreAccents ? removeAccents(rawQuery) : rawQuery;
+      if (!caseSensitive) normQuery = normQuery.toLowerCase();
+
+      let totalMatches = 0, matchedFiles = 0, html = "";
+
+      targetDocs.forEach(doc => {
+        const matchedLines = [];
+        doc.lines.forEach((line, idx) => {
+          if (!line.trim()) return;
+          let normLine = ignoreAccents ? removeAccents(line) : line;
+          if (!caseSensitive) normLine = normLine.toLowerCase();
+          if (normLine.includes(normQuery)) {
+            matchedLines.push({ lineNum: idx + 1, text: line });
+          }
+        });
+
+        if (matchedLines.length > 0) {
+          matchedFiles++;
+          totalMatches += matchedLines.length;
+          html += `
+            <div class="result-card">
+              <div class="result-header">
+                <a class="result-title" href="${doc.htmlUrl}" target="_blank">${escapeHtml(doc.name)}</a>
+                <span class="match-count">${matchedLines.length} dòng khớp</span>
+              </div>
+              ${matchedLines.map(m =>
+                `<div class="snippet"><span class="line-num">#${m.lineNum}</span>${highlightText(m.text, rawQuery, ignoreAccents, caseSensitive)}</div>`
+              ).join("")}
+            </div>`;
+        }
+      });
+
+      statusEl.textContent = `Tìm thấy ${totalMatches} dòng khớp trong ${matchedFiles} tệp cho "${rawQuery}".`;
+      resultsEl.innerHTML = html || `<p style="color: var(--muted);">Không tìm thấy kết quả nào phù hợp.</p>`;
+      bindReadClicks();
+    }
+
+    function bindReadClicks() {
+      document.querySelectorAll(".snippet").forEach((el, idx) => {
+        el.onclick = () => startReadingFrom(idx);
+      });
+    }
+
+    function stopReading() {
+      isReading = false;
+      speechSynthesis.cancel();
+      document.querySelectorAll(".snippet.reading").forEach(el => el.classList.remove("reading"));
+    }
+
+    function startReadingFrom(startIndex = 0) {
+      const snippets = Array.from(document.querySelectorAll(".snippet"));
+      if (!snippets.length) return;
+      stopReading();
+      isReading = true;
+      currentLineIdx = startIndex;
+
+      function next() {
+        if (!isReading || currentLineIdx >= snippets.length) {
+          stopReading();
+          return;
+        }
+        document.querySelectorAll(".snippet.reading").forEach(el => el.classList.remove("reading"));
+        const el = snippets[currentLineIdx];
+        el.classList.add("reading");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        const cleanText = el.textContent.replace(/^#?\d+\s*/, "").replace(/[#*`]+/g, " ").trim();
+        if (!cleanText) { currentLineIdx++; next(); return; }
+
+        const u = new SpeechSynthesisUtterance(cleanText);
+        const chosen = voices.find(v => v.name === voiceSelect.value);
+        if (chosen) u.voice = chosen;
+        u.lang = "vi-VN";
+        u.rate = parseFloat(rateSelect.value) || 1;
+        u.onend = () => { if (isReading) { currentLineIdx++; next(); } };
+        u.onerror = () => { if (isReading) { currentLineIdx++; next(); } };
+        speechSynthesis.speak(u);
+      }
+      next();
+    }
+
+    playBtn.onclick = () => startReadingFrom(0);
+    pauseBtn.onclick = () => {
+      if (speechSynthesis.paused) speechSynthesis.resume();
+      else if (speechSynthesis.speaking) speechSynthesis.pause();
+    };
+    stopBtn.onclick = stopReading;
+
+    searchInput.addEventListener("input", () => { stopReading(); renderResults(); });
+    ignoreAccentsEl.addEventListener("change", renderResults);
+    caseSensitiveEl.addEventListener("change", renderResults);
+    clearBtn.addEventListener("click", () => {
+      stopReading();
+      searchInput.value = "";
+      searchInput.focus();
+      renderResults();
+    });
+
+    loadRepoFiles();
   </script>
 </body>
 </html>
